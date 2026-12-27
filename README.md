@@ -51,7 +51,7 @@ On an iPhone or iPad with iOS 17.4 or newer (below iOS 27, pairing needs a file 
 3. Paste this line into a-Shell:
 
    ```sh
-   curl -fsSL https://barismd.github.io/BariStore/install.sh | sh
+   curl -fsSL https://raw.githubusercontent.com/nuan4q/BariStore/main/docs/install.sh | sh
    ```
 
 4. Type `baristore`. The store opens and guides you through the rest.

@@ -17,12 +17,12 @@
 if [ "$TERM_PROGRAM" != "a-Shell" ]; then
   echo "BariStore runs in a-Shell or a-Shell mini (free on the App Store)."
   echo "Open one of them and run this line there:"
-  echo "  curl -fsSL https://barismd.github.io/BariStore/install.sh | sh"
+  echo "  curl -fsSL https://raw.githubusercontent.com/nuan4q/BariStore/main/docs/install.sh | sh"
   exit 0
 fi
 
 DOCS="$HOME/Documents"
-TARBALL="${BARISTORE_TARBALL:-https://codeload.github.com/barismd/BariStore/tar.gz/refs/heads/main}"
+TARBALL="${BARISTORE_TARBALL:-https://codeload.github.com/nuan4q/BariStore/tar.gz/refs/heads/main}"
 APP="$DOCS/.baristore/app"
 WORK="$DOCS/.baristore/install"
 

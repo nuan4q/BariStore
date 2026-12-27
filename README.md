@@ -2,8 +2,10 @@
 
 <h1 align="center">BariStore</h1>
 
-<p align="center"><b>An app store for iPhone and iPad that needs no computer.</b><br>
+<p align="center"><b>An app store for iPhone, iPad, and Apple Watch (incl. Series 4–8 &amp; SE) that needs no computer.</b><br>
 Install, refresh and update sideloaded apps with a free Apple ID.</p>
+
+<p align="center"><sub>Fork of <a href="https://github.com/barismd/BariStore">barismd/BariStore</a> with <code>arm64_32</code> Apple Watch signing, hybrid Watch refresh, and a Reinstall action (<a href="https://github.com/barismd/BariStore/pull/134">PR #134</a>).</sub></p>
 
 <p align="center"><a href="https://barismd.github.io/BariStore/">Website</a> ·
 <a href="#install">Install</a> ·
@@ -70,6 +72,14 @@ On an iPhone or iPad with iOS 17.4 or newer (below iOS 27, pairing needs a file 
 Keep a-Shell open while BariStore works: iOS stops it in the background.
 [Shortcuts](docs/shortcut.md) make it one tap: BariStore on the Home Screen, Refresh all (every day by itself, if
 you like) and Open an app with JIT.
+
+## What's added in this fork
+
+- **Apple Watch `arm64_32` support (Series 4–8, SE 1/2):** signs and preserves `arm64_32` (`0x0200000C`, `LC_SEGMENT`) slices alongside `arm64` in fat Watch binaries and removes the `model < Watch7,x` restriction (`TooOld`) in `baristore/device/watch.py`. Verified on Apple Watch Series 6 (including embedded WidgetKit `.appex` plugins).
+- **Hybrid Watch refresh:** pressing **Refresh** renews iPhone profiles instantly via `com.apple.misagent` (without reinstalling the iPhone app) and signs/streams only the `Watch/*.app` bundle via `com.apple.streaming_zip_conduit` (since `com.apple.misagent` returns `InvalidService` on watchOS). Verified total refresh time for `Quota`: **8.5 s**.
+- **Reinstall button & defaults:** adds a **Reinstall** action in the app menu and details page, displays `Apple Watch: On/Off`, enables `Install on Apple Watch` by default, and shows a friendly message when the Watch is locked (`PasswordProtected`).
+
+Original project and credits: [barismd/BariStore](https://github.com/barismd/BariStore).
 
 ## What it does
 
